@@ -1,23 +1,24 @@
-version: '3'
 services:
   mariadb:
-    image: 'mariadb:10.11.2'
+    image: mariadb:10.11.2
     hostname: mariadb
     ports:
-      - '3306:3306'
+      - "127.0.0.1:3306:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: admin
-      MYSQL_USER: admin
-      MYSQL_PASSWORD: admin
-      MYSQL_DATABASE: metastore_db
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_USER: ${MYSQL_USER:?Set MYSQL_USER in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-metastore_db}
+    volumes:
+      - mariadb-data:/var/lib/mysql
     networks:
       - trino-network
 
   hive-metastore:
-    image: 'bitsondatadev/hive-metastore:latest'
+    image: bitsondatadev/hive-metastore:3.0.0
     hostname: hive-metastore
     ports:
-      - '9083:9083'
+      - "127.0.0.1:9083:9083"
     volumes:
       - ./metastore_conf/metastore-site.xml:/opt/apache-hive-metastore-3.0.0-bin/conf/metastore-site.xml:ro
     environment:
@@ -31,10 +32,13 @@ services:
     image: trinodb/trino:410
     hostname: trino_container
     ports:
-      - 8080:8080
+      - "127.0.0.1:8080:8080"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
     volumes:
-      - ./trino/etc:/etc/trino
-      - ./trino/catalog:/etc/trino/catalog
+      - ./trino/etc:/etc/trino:ro
+      - ./trino/catalog:/etc/trino/catalog:ro
     networks:
       - trino-network
     depends_on:
@@ -44,13 +48,13 @@ services:
   minio:
     image: minio/minio:RELEASE.2023-03-24T21-41-23Z
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
     volumes:
-      - ./minio-data:/data
+      - minio-data:/data
     environment:
-      MINIO_ACCESS_KEY: radit
-      MINIO_SECRET_KEY: radit11047
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
     command: server /data --console-address ":9001"
     networks:
       - trino-network
@@ -64,14 +68,15 @@ services:
       - trino
 
   metabase:
-    image: metabase/metabase:v0.45.3
+    # Upgraded beyond v0.46.6.1 to remediate CVE-2023-38646 (pre-auth RCE)
+    image: metabase/metabase:v0.50.32
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     networks:
       - trino-network
     volumes:
-      - ./metabase/plugins:/plugins
-      - ./metabase/data:/metabase-data
+      - ./metabase/plugins:/plugins:ro
+      - metabase-data:/metabase-data
     environment:
       MB_PLUGINS_DIR: /plugins
       MB_DB_FILE: /metabase-data/metabase.db
@@ -79,52 +84,48 @@ services:
       - trino
 
   prometheus:
-    image: prom/prometheus
+    image: prom/prometheus:v2.54.1
     container_name: prometheus
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     volumes:
-      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
     networks:
       - trino-network
 
   grafana:
-    image: grafana/grafana
+    image: grafana/grafana:11.2.2
     container_name: grafana
     ports:
-      - "3001:3000"
+      - "127.0.0.1:3001:3000"
     volumes:
-      - ./grafana:/var/lib/grafana
+      - grafana-data:/var/lib/grafana
     networks:
       - trino-network
 
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:latest
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
     container_name: cadvisor
     ports:
-      - "8081:8080"
+      - "127.0.0.1:8081:8080"
     volumes:
       - /:/rootfs:ro
-      - /var/run:/var/run:rw
+      - /var/run:/var/run:ro
       - /sys:/sys:ro
       - /var/lib/docker/:/var/lib/docker:ro
     networks:
       - trino-network
 
 volumes:
-  trino:
-    driver: local
-  metastore_conf:
+  mariadb-data:
     driver: local
   minio-data:
     driver: local
-  metabase:
+  metabase-data:
     driver: local
-  cli:
-    driver: local
-  grafana:
+  grafana-data:
     driver: local
 
 networks:

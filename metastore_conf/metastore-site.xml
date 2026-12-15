@@ -3,7 +3,7 @@
     <property>
         <name>metastore.thrift.uris</name>
         <value>thrift://hive-metastore:9083</value>
-        <description>Thrift URI for the remote metastore. Used by metastore client to connect to remote metastore.</description>
+        <description>Thrift URI for the remote metastore.</description>
     </property>
 
     <property>
@@ -28,22 +28,22 @@
 
     <property>
         <name>javax.jdo.option.ConnectionUserName</name>
-        <value>admin</value>
+        <value>${MYSQL_USER}</value>
     </property>
 
     <property>
         <name>javax.jdo.option.ConnectionPassword</name>
-        <value>admin</value>
+        <value>${MYSQL_PASSWORD}</value>
     </property>
 
     <property>
         <name>fs.s3a.access.key</name>
-        <value>radit</value>
+        <value>${MINIO_ROOT_USER}</value>
     </property>
 
     <property>
         <name>fs.s3a.secret.key</name>
-        <value>radit11047</value>
+        <value>${MINIO_ROOT_PASSWORD}</value>
     </property>
 
     <property>

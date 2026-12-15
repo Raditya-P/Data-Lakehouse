@@ -1,0 +1,7 @@
+.env
+*.mv.db
+*.trace.db
+minio-data/
+mariadb-data/
+grafana/
+metabase/data/
