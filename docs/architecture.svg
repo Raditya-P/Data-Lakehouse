@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Segoe UI, system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b2545"/>
+      <stop offset="68%" stop-color="#133b6c"/>
+      <stop offset="100%" stop-color="#0d5f66"/>
+    </linearGradient>
+    <linearGradient id="kpiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b2545"/>
+      <stop offset="100%" stop-color="#10325a"/>
+    </linearGradient>
+    <marker id="arrNavy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b2545"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c8102e"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b2545" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Explicit White Canvas (crisp on GitHub Light & Dark Mode) -->
+  <rect x="0" y="0" width="1200" height="720" fill="#ffffff"/>
+
+  <!-- HEADER BANNER -->
+  <rect x="24" y="14" width="1152" height="66" rx="12" fill="url(#headerGrad)"/>
+  <text x="48" y="43" font-size="22" font-weight="700" fill="#ffffff">Scalable &amp; ACID-Compliant Data Lakehouse Architecture</text>
+  <text x="48" y="65" font-size="12.5" fill="#cbd5e1">Apache Iceberg  ·  Trino 410 (MPP)  ·  MinIO (S3)  ·  Hive Metastore 3.0  ·  MariaDB 10.11  ·  Metabase v0.50  ·  Observability</text>
+  <rect x="900" y="30" width="254" height="32" rx="16" fill="rgba(255,255,255,0.13)" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+  <text x="1027" y="50" text-anchor="middle" font-size="11.5" font-weight="600" fill="#a7f3d0">Raditya Pratama  ·  S1 TI ITS</text>
+
+  <!-- OUTER DOCKER NETWORK FRAME -->
+  <rect x="218" y="92" width="756" height="530" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7,5"/>
+  <rect x="234" y="83" width="386" height="20" rx="6" fill="#0b2545"/>
+  <text x="427" y="97" text-anchor="middle" font-size="10.2" font-weight="700" fill="#e2e8f0" letter-spacing="0.04em">DOCKER BRIDGE: trino-network  (127.0.0.1 loopback only)</text>
+
+  <!-- 1. LEFT COLUMN: INGESTION & SETUP -->
+  <rect x="24" y="138" width="176" height="332" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.7" filter="url(#cardShadow)"/>
+  <text x="112" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e" letter-spacing="0.05em">1. INGESTION &amp; SETUP</text>
+
+  <rect x="38" y="176" width="148" height="114" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="112" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Synthetic / Raw CSV</text>
+  <text x="112" y="216" text-anchor="middle" font-size="10" fill="#475569">generate.py (Python)</text>
+  <text x="112" y="236" text-anchor="middle" font-size="10" fill="#1e293b">100 MB · 1 GB · 5 GB</text>
+  <text x="112" y="252" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">10 GB (43.37M rows)</text>
+  <text x="112" y="272" text-anchor="middle" font-size="9.5" fill="#64748b">11-col security events</text>
+
+  <rect x="38" y="308" width="148" height="114" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="112" y="330" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">trino-setup CLI</text>
+  <text x="112" y="348" text-anchor="middle" font-size="10" fill="#475569">build: ./cli (Docker)</text>
+  <text x="112" y="368" text-anchor="middle" font-size="10" fill="#1e293b">SQL DDL &amp; Staging</text>
+  <text x="112" y="384" text-anchor="middle" font-size="10" fill="#1e293b">Hive &#x2192; Iceberg</text>
+  <text x="112" y="402" text-anchor="middle" font-size="9.5" fill="#64748b">CTAS / INSERT + CAST</text>
+
+  <text x="112" y="446" text-anchor="middle" font-size="9.5" font-weight="600" fill="#92400e">Columnar Conversion</text>
+  <text x="112" y="460" text-anchor="middle" font-size="9.2" fill="#78350f">Parquet / ORC · ACID</text>
+
+  <!-- Arrow Ingestion -> Trino -->
+  <line x1="186" y1="365" x2="200" y2="365" stroke="#b45309" stroke-width="2"/>
+  <path d="M 200 365 L 208 365 L 208 232 L 236 232" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrAmber)"/>
+  <line x1="112" y1="290" x2="112" y2="306" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+
+  <!-- 2A. TRINO 410 MPP QUERY ENGINE -->
+  <rect x="238" y="142" width="398" height="168" rx="12" fill="#e7effa" stroke="#0b2545" stroke-width="2" filter="url(#cardShadow)"/>
+  <text x="256" y="166" font-size="13" font-weight="700" fill="#0b2545">2. Trino 410 — MPP Query Engine</text>
+  <rect x="562" y="150" width="60" height="22" rx="5" fill="#0b2545"/>
+  <text x="592" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">:8080</text>
+
+  <rect x="254" y="182" width="174" height="78" rx="8" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="341" y="203" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0b2545">Coordinator Node</text>
+  <text x="341" y="220" text-anchor="middle" font-size="9.8" font-weight="600" fill="#c8102e">20 GB RAM (post-OOM fix)</text>
+  <text x="341" y="236" text-anchor="middle" font-size="9.3" fill="#475569">SQL Parse · Plan · Prune</text>
+  <text x="341" y="250" text-anchor="middle" font-size="9.3" fill="#475569">Split Scheduling</text>
+
+  <rect x="448" y="182" width="174" height="78" rx="8" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="535" y="203" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0b2545">Worker Node (Scale-Out)</text>
+  <text x="535" y="220" text-anchor="middle" font-size="9.8" font-weight="600" fill="#0d9488">8 GB RAM (Multi-Node)</text>
+  <text x="535" y="236" text-anchor="middle" font-size="9.3" fill="#475569">Parallel Split Execution</text>
+  <text x="535" y="250" text-anchor="middle" font-size="9.3" fill="#475569">Broadcast &amp; Hash Joins</text>
+
+  <line x1="428" y1="221" x2="446" y2="221" stroke="#0b2545" stroke-width="1.6" marker-start="url(#arrNavy)" marker-end="url(#arrNavy)"/>
+  <text x="437" y="280" text-anchor="middle" font-size="9.6" fill="#1e3a5f">Catalogs: iceberg &amp; hive (./trino/catalog :ro)  ·  Config: ./trino/etc :ro</text>
+  <text x="437" y="296" text-anchor="middle" font-size="9.1" fill="#475569">Credentials injected via .env (MINIO_ROOT_USER / PASSWORD)</text>
+
+  <!-- 2B. HIVE METASTORE & MARIADB -->
+  <rect x="692" y="142" width="262" height="80" rx="10" fill="#e6f7f5" stroke="#0d9488" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <text x="708" y="165" font-size="12" font-weight="700" fill="#0f766e">Hive Metastore 3.0</text>
+  <rect x="886" y="150" width="54" height="20" rx="5" fill="#0d9488"/>
+  <text x="913" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">:9083</text>
+  <text x="708" y="185" font-size="9.7" fill="#1e293b">Iceberg &amp; Hive Table Catalog</text>
+  <text x="708" y="201" font-size="9.3" fill="#475569">Points to active Metadata JSON URI</text>
+  <text x="708" y="214" font-size="8.9" fill="#64748b">metastore-site.xml (:ro)</text>
+
+  <rect x="692" y="244" width="262" height="66" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="708" y="267" font-size="12" font-weight="700" fill="#0f766e">MariaDB 10.11.2</text>
+  <rect x="886" y="252" width="54" height="20" rx="5" fill="#0f766e"/>
+  <text x="913" y="266" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">:3306</text>
+  <text x="708" y="287" font-size="9.6" fill="#1e293b">metastore_db (Relational Backend)</text>
+  <text x="708" y="301" font-size="9" fill="#64748b">vol: mariadb-data  ·  .env credentials</text>
+
+  <!-- Arrow Trino <-> Hive Metastore -->
+  <line x1="636" y1="172" x2="690" y2="172" stroke="#0d9488" stroke-width="1.8" marker-start="url(#arrTeal)" marker-end="url(#arrTeal)"/>
+  <text x="663" y="164" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f766e">Thrift</text>
+
+  <!-- Arrow Hive Metastore <-> MariaDB -->
+  <line x1="823" y1="222" x2="823" y2="242" stroke="#0d9488" stroke-width="1.8" marker-start="url(#arrTeal)" marker-end="url(#arrTeal)"/>
+  <text x="832" y="236" font-size="8.6" font-weight="700" fill="#0f766e">JDBC :3306</text>
+
+  <!-- Dashed Metadata Pointer Arrow: Hive left side -> clear gap -> MinIO Metadata JSON -->
+  <path d="M 692 204 L 664 204 L 664 338" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrTeal)"/>
+  <rect x="640" y="260" width="48" height="28" rx="4" fill="#f8fafc"/>
+  <text x="664" y="272" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f766e">Metadata</text>
+  <text x="664" y="283" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f766e">URI Ptr</text>
+
+  <!-- 3. MINIO & APACHE ICEBERG STORAGE LAYER -->
+  <rect x="238" y="340" width="716" height="130" rx="12" fill="#ecfdf5" stroke="#047857" stroke-width="2" filter="url(#cardShadow)"/>
+  <text x="256" y="363" font-size="13" font-weight="700" fill="#065f46">3. MinIO (S3-Compatible Object Storage)  —  Apache Iceberg Open Table Format</text>
+  <rect x="780" y="347" width="78" height="21" rx="5" fill="#047857"/>
+  <text x="819" y="361" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">:9000 API</text>
+  <rect x="864" y="347" width="78" height="21" rx="5" fill="#065f46"/>
+  <text x="903" y="361" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">:9001 UI</text>
+
+  <!-- Iceberg Hierarchy Boxes -->
+  <rect x="256" y="380" width="146" height="58" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+  <text x="329" y="403" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Metadata JSON</text>
+  <text x="329" y="419" text-anchor="middle" font-size="9.2" fill="#475569">Schema · Partitions</text>
+  <text x="329" y="431" text-anchor="middle" font-size="9.2" fill="#475569">Active Snapshot ID</text>
+
+  <rect x="428" y="380" width="146" height="58" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+  <text x="501" y="403" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Manifest List</text>
+  <text x="501" y="419" text-anchor="middle" font-size="9.2" fill="#475569">Avro Snapshot Index</text>
+  <text x="501" y="431" text-anchor="middle" font-size="9.2" fill="#475569">Partition Bounds</text>
+
+  <rect x="600" y="380" width="146" height="58" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+  <text x="673" y="403" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Manifest Files</text>
+  <text x="673" y="419" text-anchor="middle" font-size="9.2" fill="#475569">File-Level Metrics</text>
+  <text x="673" y="431" text-anchor="middle" font-size="9.2" fill="#475569">Min/Max Pruning</text>
+
+  <rect x="772" y="380" width="164" height="58" rx="8" fill="#065f46" stroke="#065f46" stroke-width="1.3"/>
+  <text x="854" y="403" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Columnar Data Files</text>
+  <text x="854" y="419" text-anchor="middle" font-size="9.2" fill="#d1fae5">Parquet (-15% storage)</text>
+  <text x="854" y="431" text-anchor="middle" font-size="9.2" fill="#d1fae5">ORC (+22% query speed)</text>
+
+  <line x1="402" y1="409" x2="426" y2="409" stroke="#047857" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+  <line x1="574" y1="409" x2="598" y2="409" stroke="#047857" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+  <line x1="746" y1="409" x2="770" y2="409" stroke="#047857" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+
+  <text x="596" y="458" text-anchor="middle" font-size="9.6" font-weight="600" fill="#065f46">Atomic Snapshot Swap   ·   Hidden Partitioning   ·   Time Travel   ·   Zero-Rewrite Schema Evolution   ·   vol: minio-data  (CPU &lt; 1%)</text>
+
+  <!-- Arrow Trino <-> MinIO -->
+  <line x1="437" y1="310" x2="437" y2="338" stroke="#047857" stroke-width="2" marker-start="url(#arrGreen)" marker-end="url(#arrGreen)"/>
+  <text x="446" y="328" font-size="9.2" font-weight="700" fill="#065f46">S3 API :9000 (Read / Write Splits)</text>
+
+  <!-- 4. RIGHT COLUMN: BI CONSUMPTION & HARDENING -->
+  <rect x="990" y="138" width="186" height="332" rx="12" fill="#fdecee" stroke="#c8102e" stroke-width="1.7" filter="url(#cardShadow)"/>
+  <text x="1083" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239" letter-spacing="0.05em">4. BI CONSUMPTION</text>
+
+  <rect x="1006" y="176" width="154" height="122" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="1.3"/>
+  <text x="1083" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Metabase BI</text>
+  <rect x="1032" y="207" width="102" height="20" rx="5" fill="#c8102e"/>
+  <text x="1083" y="221" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">v0.50.32 · :3000</text>
+  <text x="1083" y="246" text-anchor="middle" font-size="9.8" fill="#1e293b">Interactive SQL &amp;</text>
+  <text x="1083" y="261" text-anchor="middle" font-size="9.8" fill="#1e293b">Analytics Dashboards</text>
+  <text x="1083" y="282" text-anchor="middle" font-size="9" fill="#64748b">vol: metabase-data</text>
+
+  <rect x="1006" y="314" width="154" height="104" rx="8" fill="#fff5f5" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="1083" y="335" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">Security Hardening</text>
+  <text x="1083" y="353" text-anchor="middle" font-size="9.2" fill="#475569">CVE-2023-38646 Fixed</text>
+  <text x="1083" y="368" text-anchor="middle" font-size="9.2" fill="#475569">Secrets via .env only</text>
+  <text x="1083" y="383" text-anchor="middle" font-size="9.2" fill="#475569">No *.mv.db binaries</text>
+  <text x="1083" y="400" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1239">Loopback 127.0.0.1</text>
+
+  <text x="1083" y="446" text-anchor="middle" font-size="9.6" font-weight="600" fill="#9f1239">Analysts &amp; Business</text>
+  <text x="1083" y="460" text-anchor="middle" font-size="9.2" fill="#881337">Query Trino via JDBC</text>
+
+  <!-- Clean orthogonal arrow Trino -> Metabase ABOVE Hive Metastore (zero crossing!) -->
+  <path d="M 520 142 L 520 120 L 1083 120 L 1083 174" fill="none" stroke="#c8102e" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="742" y="109" width="144" height="19" rx="5" fill="#ffffff" stroke="#fda4af" stroke-width="1"/>
+  <text x="814" y="122" text-anchor="middle" font-size="9.1" font-weight="700" fill="#9f1239">JDBC / HTTP SQL :8080</text>
+
+  <!-- 5. OBSERVABILITY PLANE -->
+  <rect x="238" y="494" width="716" height="114" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="256" y="517" font-size="11.5" font-weight="700" fill="#334155" letter-spacing="0.04em">5. OBSERVABILITY &amp; TELEMETRY PLANE</text>
+  <text x="938" y="517" text-anchor="end" font-size="9.3" fill="#475569">Monitors Docker Host &amp; Containers (/rootfs, /sys, /var/lib/docker :ro)</text>
+
+  <rect x="258" y="532" width="198" height="60" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="274" y="555" font-size="11.3" font-weight="700" fill="#0f172a">cAdvisor v0.49.1</text>
+  <rect x="394" y="541" width="48" height="19" rx="4" fill="#475569"/>
+  <text x="418" y="554" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">:8081</text>
+  <text x="274" y="576" font-size="9.4" fill="#475569">Container CPU, RAM &amp; Disk I/O</text>
+
+  <rect x="498" y="532" width="198" height="60" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="514" y="555" font-size="11.3" font-weight="700" fill="#0f172a">Prometheus v2.54.1</text>
+  <rect x="636" y="541" width="48" height="19" rx="4" fill="#475569"/>
+  <text x="660" y="554" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">:9090</text>
+  <text x="514" y="576" font-size="9.4" fill="#475569">Scrape Metrics · Time-Series DB</text>
+
+  <rect x="738" y="532" width="198" height="60" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="754" y="555" font-size="11.3" font-weight="700" fill="#0f172a">Grafana 11.2.2</text>
+  <rect x="876" y="541" width="48" height="19" rx="4" fill="#475569"/>
+  <text x="900" y="554" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">:3001</text>
+  <text x="754" y="576" font-size="9.4" fill="#475569">Live Dashboards · OOM Tracking</text>
+
+  <line x1="456" y1="562" x2="496" y2="562" stroke="#475569" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+  <text x="476" y="554" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">scrape</text>
+  <line x1="696" y1="562" x2="736" y2="562" stroke="#475569" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+  <text x="716" y="554" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">query</text>
+
+  <!-- KPI FOOTER STRIP -->
+  <rect x="24" y="638" width="1152" height="66" rx="12" fill="url(#kpiGrad)"/>
+  <rect x="40" y="649" width="268" height="44" rx="8" fill="rgba(255,255,255,0.10)"/>
+  <text x="174" y="669" text-anchor="middle" font-size="14" font-weight="700" fill="#6ee7b7">-84.8% Query Latency</text>
+  <text x="174" y="685" text-anchor="middle" font-size="9.8" fill="#dbeafe">vs Standalone PostgreSQL Baseline</text>
+
+  <rect x="324" y="649" width="268" height="44" rx="8" fill="rgba(255,255,255,0.10)"/>
+  <text x="458" y="669" text-anchor="middle" font-size="14" font-weight="700" fill="#93c5fd">+19.8% Horizontal Scale-Out</text>
+  <text x="458" y="685" text-anchor="middle" font-size="9.8" fill="#dbeafe">Multi-Node Trino (10 GB Dataset)</text>
+
+  <rect x="608" y="649" width="268" height="44" rx="8" fill="rgba(255,255,255,0.10)"/>
+  <text x="742" y="669" text-anchor="middle" font-size="14" font-weight="700" fill="#fcd34d">50 / 50 ACID Tests Passed</text>
+  <text x="742" y="685" text-anchor="middle" font-size="9.8" fill="#dbeafe">Atomicity · Consistency · Isolation · Durability</text>
+
+  <rect x="892" y="649" width="268" height="44" rx="8" fill="rgba(255,255,255,0.10)"/>
+  <text x="1026" y="669" text-anchor="middle" font-size="14" font-weight="700" fill="#fda4af">ORC +22%  |  Parquet -15%</text>
+  <text x="1026" y="685" text-anchor="middle" font-size="9.8" fill="#dbeafe">TPC-H 1 GB Speed vs Storage Study</text>
+</svg>

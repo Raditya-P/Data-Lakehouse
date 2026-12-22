@@ -12,6 +12,24 @@ The cluster was evaluated across synthetic cyberattack event datasets scaling fr
 - **50/50 ACID integrity tests passed** per aspect (Atomicity, Consistency, Isolation, Durability).
 - Real-time container CPU, memory, and disk telemetry captured via Prometheus/Grafana to identify worker memory exhaustion limits on 8 GB RAM nodes.
 
+## Architecture
+
+![Scalable and ACID-Compliant Data Lakehouse Architecture](docs/architecture.png)
+
+*(Vector source available at [`docs/architecture.svg`](docs/architecture.svg).)*
+
+| Layer / Service | Image | Loopback Port | Role |
+|---|---|---|---|
+| **Trino** | `trinodb/trino:410` | `127.0.0.1:8080` | MPP SQL query engine (Coordinator + Worker scale-out) |
+| **Hive Metastore** | `bitsondatadev/hive-metastore:3.0.0` | `127.0.0.1:9083` | Iceberg & Hive table catalog (Thrift) |
+| **MariaDB** | `mariadb:10.11.2` | `127.0.0.1:3306` | `metastore_db` relational backend |
+| **MinIO** | `minio/minio:RELEASE.2023-03-24T21-41-23Z` | `127.0.0.1:9000` / `:9001` | S3-compatible object storage (Iceberg Parquet/ORC files) |
+| **trino-setup** | Local build (`./cli`) | — | One-shot CLI setup for SQL DDL & staging |
+| **Metabase** | `metabase/metabase:v0.50.32` | `127.0.0.1:3000` | BI dashboards querying Trino via JDBC/HTTP |
+| **cAdvisor** | `gcr.io/cadvisor/cadvisor:v0.49.1` | `127.0.0.1:8081` | Container CPU, memory, and disk I/O telemetry |
+| **Prometheus** | `prom/prometheus:v2.54.1` | `127.0.0.1:9090` | Metrics scraping & time-series storage |
+| **Grafana** | `grafana/grafana:11.2.2` | `127.0.0.1:3001` | Live telemetry dashboards |
+
 ## Local Setup
 
 1. Copy `.env.example` to `.env` and set strong local credentials:
